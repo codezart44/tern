@@ -1,0 +1,38 @@
+Goal: Write a Tern to C compiler
+First milestone:
+
+compile
+
+fn main() -> i32:
+    return 0
+
+into
+
+int main(void) {
+    return 0;
+}
+
+lexical rules
+primitive types
+mutability rules
+expression grammar
+match semantics
+loop semantics
+function syntax
+scope/shadowing rules
+error behavior
+
+i8 i16 i32 i64
+u8 u16 u32 u64
+f32 f64
+bit
+str
+chr
+
+m  # mutability
+
+x: m i32 = 2  # mutable
+y:   i32 = 2  # immutable
+
+x = 4  # ok
+y = 4  # error

@@ -1,0 +1,231 @@
+tern the terse language
+# while loops are not permitted, omitted
+# everything is public by default
+# private by naming convention
+# operators are element wise for tensors
+# special methods for matrix operations .T, .diag, .rank, .dim, 
+
+# symbolic syntax
+!
++
+-
+/
+*
+=
+<
+>
+&
+|
+==
+<=
+>=
++=
+-=
+/=
+*=
+%=
+..
+[]
+->
+
+:
+()
+''
+""
+
++ - * / %   elementwise
+@           algebraic product
+inner()     explicit inner product
+outer()     explicit outer product
+diag()      diag of matrix
+
+type Tensor:
+    dim: i32  # 1 (vector), 2 (matrix), 3 (tensor)
+    shape: i32[]
+
+
+# special keywords (protected)
+T       # true
+F       # false
+nan     # not a number (floats)
+p       # private
+m       # mutable
+return  # return
+assert  # assert
+test    # testing
+stop    # break
+next    # continue, (alt. loop, skip, cont)
+match   # match & if/elif/else
+fn      # def
+for     # for
+in      # in
+type    # object
+enum    # enum
+use     # import
+defer   # defer action
+
+# maybe keywords
+as  # as, aliasing only, no casting
+
+
+for i in 0.0...0.1 step 0.01:
+for i in 0.0...0.1 size 10:
+
+vs
+
+for i in 0.0..0.1 step 0.01:
+for i in 0.0..0.1 size 10:
+
+# nd arrays / tensors
+u: i32[] = [0..10 step 2]
+v: f32[] = [0.0..0.1 size 100]
+A: i32[,] = [[0..10], [20..30]]
+G: i32[,,] = [[[1,2], [2,3]], [[3,4], [4,5]], [[5,6], [6,7]]]
+
+u: i32[5] = 0
+v: f32[5] = 0.0
+A: i32[3,4] = 1
+G: i32[100,4,4] = 0
+
+# slicing
+A[i, j]       # scalar element
+A[i, :]       # row
+A[:, j]       # column
+A[a..b, c..d] # rectangular slice/view
+
+sum(A, ax=0)
+
+# define variable
+x:  i8 = 4
+x: i16 = 2
+x: i32 = 2
+
+x:  u8 = 2
+x: u16 = 2
+x: u32 = 2
+
+x: f32 = 0.2
+x: f64 = 0.2
+
+x: m i8 = 2
+
+x: m str = "abs"
+x: m chr = 'a'
+
+x:  i8[] = [1,2,3]
+x: chr[] = ['a', 'b', 'c']
+
+x: bit = T
+x: bit = F
+
+Wrapping types... hmm? To include or not include? Later stage additions
+Ok
+Err
+Result
+Option
+
+for i in 1..6:  # can be used as while loops for long ranges, always upper bounds on iterations
+    # ...
+
+for i in 1..=6:  # inclusive
+    # ...
+
+match variable:
+    value: # ...
+    value: # ...
+    _    : # ...
+
+match bit:
+    # either T or F will do
+
+match enum:
+    # requires all cases or _
+
+match value:
+    # can be partial
+
+fn name(x: i32, y: i32) -> i32:
+    # do something
+    # ...
+    return x + y
+
+fn sum(a: i32[]) -> i32:
+    total: m i32 = 0
+
+    for i in 0..a.len:
+        total += a[i]
+    
+    return total
+
+cond: bit = x < 4
+match cond:  # instead of if and else statements
+    T: # ...
+    F: # ...
+
+# or just the T case, similar to a single if statement
+match cond:
+    T: # ...
+
+name: str = "Thomas"
+match name:
+    "Sophie": print("girl")
+    "Thomas": print("boy")
+    _:        print("unknown")
+
+match condition:  # replaces single if statements
+    # ...
+
+match !condition:
+    # ...
+
+
+age: i8 = 14
+match x < 20:
+    T: print("No clubbing for you.")
+    F: print("Entrace is $24.99.")
+
+use path.to.module:
+    my_fn, 
+    my_enum
+
+use math: cos, sin, add
+
+use math
+math.sin(x)
+
+type User:
+    name: str
+    age: i32
+
+enum Color:
+    Red
+    Green
+    Blue
+
+test "sum works":
+    assert sum([4, 6]) == 10, "errors message"
+
+x:   m i32 = 14
+x: p m i32 = 14
+
+fn sum(a: i32[]): i32 =
+    define func
+    return tot
+
+fn p sum(a: i32[]): i32 =
+    define func
+    return tot
+
+
+tot: i32 = sum([2..14 step 3])
+tot: i32 = sum([2..=14 step 3])
+
+
+for i in 0..100 step 10: 
+    print(i)
+
+for i in 100..0 step -10: 
+    print(i)
+
+
+
